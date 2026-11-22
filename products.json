@@ -257,14 +257,6 @@
       "singlePrice": 1100000
     },
     {
-      "id": 55,
-      "name": "شلوار پوست ماری مخمل",
-      "code": "3501",
-      "price": 400000,
-      "salePrice": 440000,
-      "singlePrice": 490000
-    },
-    {
       "id": 56,
       "name": "شلوار آبرنگی",
       "code": "3581",
@@ -479,7 +471,14 @@
       "price": 720000,
       "salePrice": 850000,
       "singlePrice": null
+    },
+    {
+      "id": 104,
+      "name": "شلوار مخمل پوست ماری رنگی",
+      "code": "3501",
+      "price": 440000,
+      "salePrice": null
     }
   ],
-  "nextId": 104
+  "nextId": 105
 }
