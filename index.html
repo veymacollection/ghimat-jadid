@@ -1384,6 +1384,51 @@ th{background:#f1f5f9}
     })();
 
   </script>
-
+<style>
+  table { min-width: 1120px; }
+  .info-input { width: 260px; padding: 7px 8px; border: 1px solid var(--border); border-radius: 6px; font-size: 0.85rem; outline: none; }
+  .info-input:focus { border-color: var(--primary); }
+</style>
+<script>
+(function () {
+  var originalRender = renderTable;
+  renderTable = function (list) {
+    originalRender(list);
+    addInfoColumn();
+  };
+  function addInfoColumn() {
+    var headRow = document.querySelector("thead tr");
+    if (headRow && !headRow.querySelector(".th-info")) {
+      var th = document.createElement("th");
+      th.className = "th-info";
+      th.textContent = "توضیح";
+      headRow.insertBefore(th, headRow.lastElementChild);
+    }
+    document.querySelectorAll("#productTable tr[data-id]").forEach(function (tr) {
+      var id = parseInt(tr.getAttribute("data-id"), 10);
+      var p = products.find(function (x) { return x.id === id; });
+      if (!p) return;
+      var td = document.createElement("td");
+      var input = document.createElement("input");
+      input.type = "text";
+      input.className = "info-input";
+      input.placeholder = "توضیح (سایز، قد، جنس...)";
+      input.value = p.info || "";
+      input.addEventListener("input", function () {
+        var cur = products.find(function (x) { return x.id === id; });
+        if (!cur) return;
+        var v = input.value.trim();
+        if (v) { cur.info = v; } else { delete cur.info; }
+      });
+      input.addEventListener("change", function () {
+        showToast("لطفاً دکمه ذخیره را بزنید");
+      });
+      td.appendChild(input);
+      tr.insertBefore(td, tr.lastElementChild);
+    });
+  }
+  if (document.querySelector("#productTable tr[data-id]")) addInfoColumn();
+})();
+</script>
 </body>
 </html>
